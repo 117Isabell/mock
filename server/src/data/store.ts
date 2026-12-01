@@ -15,6 +15,16 @@ export function createStore(initial: Restaurant[] = seedRestaurants) {
     get(id: string): Restaurant | undefined {
       return restaurants.find((r) => r.id === id);
     },
+    /** Adds a closure date (ignoring duplicates) and returns the sorted closures. */
+    addClosure(id: string, date: string): string[] | undefined {
+      const restaurant = restaurants.find((r) => r.id === id);
+      if (!restaurant) return undefined;
+      if (!restaurant.closures.includes(date)) {
+        restaurant.closures.push(date);
+        restaurant.closures.sort();
+      }
+      return restaurant.closures;
+    },
   };
 }
 

@@ -41,4 +41,26 @@ describe('RestaurantList', () => {
     expect(within(camden).getByText('Open now')).toBeInTheDocument();
     expect(within(broadStreet).getByText('Closed')).toBeInTheDocument();
   });
+
+  it('shows a friendly error message if the request fails', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 500,
+        json: async () => ({ error: 'boom' }),
+      }),
+    );
+    render(<RestaurantList />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/couldn't load the restaurants/i);
+    expect(screen.queryByText(/loading/i)).not.toBeInTheDocument();
+  });
+
+  it('shows a friendly error message if the network is down', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+    render(<RestaurantList />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/couldn't load the restaurants/i);
+  });
 });

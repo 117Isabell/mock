@@ -61,5 +61,28 @@ export function restaurantsRouter(store: Store, now: () => Date) {
     });
   });
 
+  // POST /api/restaurants/:id/closures  { "date": "YYYY-MM-DD" }
+  // Closes the restaurant for one trading day. Returns the updated closures.
+  router.post('/:id/closures', (req, res) => {
+    if (!store.get(req.params.id)) {
+      res.status(404).json({ error: 'Restaurant not found' });
+      return;
+    }
+
+    const date = req.body?.date;
+    if (typeof date !== 'string' || !parseISODate(date)) {
+      res.status(400).json({ error: 'date must be a real date in the format YYYY-MM-DD' });
+      return;
+    }
+
+    // ISO date strings sort chronologically, so a string comparison is enough.
+    if (date < toISODate(now())) {
+      res.status(400).json({ error: 'date must be today or in the future' });
+      return;
+    }
+
+    res.status(201).json(store.addClosure(req.params.id, date));
+  });
+
   return router;
 }

@@ -12,5 +12,6 @@ export const DAYS: DayOfWeek[] = [
 
 /** Returns the day of the week for a date, in local time. */
 export function getDayName(date: Date): DayOfWeek {
-  return DAYS[date.getDay()];
+  // Date#getDay() is 0 for Sunday, but DAYS starts on Monday.
+  return DAYS[(date.getDay() + 6) % 7];
 }
