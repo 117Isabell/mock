@@ -1,13 +1,13 @@
-import type { DayOfWeek } from '../types.js';
+import type { DayOfWeek } from "../types.js";
 
 export const DAYS: DayOfWeek[] = [
-  'monday',
-  'tuesday',
-  'wednesday',
-  'thursday',
-  'friday',
-  'saturday',
-  'sunday',
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
 ];
 
 /** Returns the day of the week for a date, in local time. */
