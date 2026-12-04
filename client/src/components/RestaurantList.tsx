@@ -1,26 +1,12 @@
-import { useEffect, useState } from "react";
-import { fetchRestaurants } from "../api";
 import type { RestaurantSummary } from "../types";
 
-export function RestaurantList() {
-  const [restaurants, setRestaurants] = useState<RestaurantSummary[]>([]);
-  const [status, setStatus] = useState<"loading" | "success" | "error">(
-    "loading"
-  );
-
-  useEffect(() => {
-    async function loadRestaurants() {
-      try {
-        const data = await fetchRestaurants();
-        setRestaurants(data);
-        setStatus("success");
-      } catch {
-        setStatus("error");
-      }
-    }
-    void loadRestaurants();
-  }, []);
-
+export function RestaurantList({
+  restaurants,
+  status,
+}: {
+  restaurants: RestaurantSummary[];
+  status: "loading" | "success" | "error";
+}) {
   if (status === "loading") return <p>loading</p>;
   if (status === "error") return <p>Could not load restaurants</p>;
 

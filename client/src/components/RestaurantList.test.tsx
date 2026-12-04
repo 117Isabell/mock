@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
-import { RestaurantList } from "./RestaurantList";
+import { App } from "../App";
 import type { RestaurantSummary } from "../types";
 
 const restaurants: RestaurantSummary[] = [
@@ -31,7 +31,7 @@ function mockFetchFailure() {
 describe("RestaurantList", () => {
   it("renders a row for each restaurant", async () => {
     mockFetchResponse(restaurants);
-    render(<RestaurantList />);
+    render(<App />);
 
     expect(await screen.findByText("Camden High Street")).toBeInTheDocument();
     expect(screen.getByText("Broad Street")).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe("RestaurantList", () => {
 
   it("shows a loading state, then an Open now / Closed badge for each restaurant", async () => {
     mockFetchResponse(restaurants);
-    render(<RestaurantList />);
+    render(<App />);
 
     expect(screen.getByText(/loading/i)).toBeInTheDocument();
 
@@ -55,7 +55,7 @@ describe("RestaurantList", () => {
 
   it("shows an error when the request fails", async () => {
     mockFetchFailure();
-    render(<RestaurantList />);
+    render(<App />);
 
     expect(
       await screen.findByText(/Could not load restaurants/i)
